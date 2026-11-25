@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"just-throttle": "^4.2.0",
-		"passports-cards": "github:datalus-dev/passports-cards#725482ae43018a3da597572a025ba57be1a05c8f"
+		"passports-cards": "github:datalus-dev/passports-cards#a7d3d2cc8f28e9b4c905e0a03dfb6eca135eaf18"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
