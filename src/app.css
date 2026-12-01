@@ -111,18 +111,23 @@
 		line-height: 1.5;
 		-moz-osx-font-smoothing: grayscale;
 		-webkit-font-smoothing: antialiased;
+		font-size: 1.125rem;
 	}
 
 	@media (min-width: 48rem) {
 		body {
-			font-size: 1.125rem;
+			font-size: 1.25rem;
 		}
 	}
 
 	@media (min-width: 80rem) {
 		body {
-			font-size: 1.25rem;
+			font-size: 1.5rem;
 		}
+	}
+
+	.card-body {
+		--card-fs: 1em;
 	}
 
 	h1,

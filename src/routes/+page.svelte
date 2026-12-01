@@ -14,27 +14,47 @@
 	<title>{siteTitle}</title>
 </svelte:head>
 
+
+<section class="passports" aria-labelledby="passports-heading">
+	<h2 id="passports-heading" class="sr-only">My passports</h2>
+	<CardFan
+		cards={passportCards}
+		font="inherit"
+		mode="curved"
+		breathe
+		step={9}
+		radius={30}
+		label="Sample cards from each of my passports"
+	/>
+</section>
+
 <div id="card">
 	<BusinessCard {...portfolio.id} src={portfolio.id.imageURL} />
 </div>
 
-<section class="passports" aria-labelledby="passports-heading">
-	<h2 id="passports-heading">My passports</h2>
-	<CardFan cards={passportCards} font="inherit" label="Sample cards from each of my passports" />
-</section>
-
 <style>
 	#card {
+		position: relative;
+		z-index: 1;
 		display: grid;
 		justify-content: center;
 	}
 
 	.passports {
-		margin-top: 2rem;
-		text-align: center;
+		margin-bottom: calc(-1 * min(11rem, 18vw));
 	}
 
-	.passports h2 {
-		margin-top: 0;
+	.passports :global(*) {
+		max-width: none;
+	}
+
+	.passports :global(.fan.curved.breathe > li:hover),
+	.passports :global(.fan.curved.breathe > li:focus-within) {
+		animation: none;
+	}
+
+	.passports :global(.curved-host) {
+		padding-inline: 0;
+		padding-top: 0.5rem;
 	}
 </style>
