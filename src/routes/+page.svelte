@@ -3,24 +3,7 @@
 	import BusinessCard from '$lib/components/BusinessCard.svelte';
 	import { CardFan } from 'passports-cards';
 	import { passportCards } from '$lib/content/passport-cards.js';
-	import { onMount } from 'svelte';
 	let { data } = $props();
-
-	let fan = $state();
-
-	function growShortCardTargets() {
-		const items = [...fan.querySelectorAll('.fan.curved > li')];
-		const heights = items.map((li) => li.offsetHeight);
-		const tallest = Math.max(0, ...heights);
-		items.forEach((li, i) => li.style.setProperty('--slop', `${tallest - heights[i] + 16}px`));
-	}
-
-	onMount(() => {
-		const observer = new ResizeObserver(growShortCardTargets);
-		fan.querySelectorAll('.fan.curved > li').forEach((li) => observer.observe(li));
-		growShortCardTargets();
-		return () => observer.disconnect();
-	});
 
 	let portfolio = $derived(data.portfolio);
 
@@ -32,14 +15,16 @@
 </svelte:head>
 
 
-<section class="passports" aria-labelledby="passports-heading" bind:this={fan}>
+<section class="passports" aria-labelledby="passports-heading">
 	<h2 id="passports-heading" class="sr-only">My passports</h2>
 	<CardFan
 		cards={passportCards}
 		font="inherit"
 		mode="curved"
+		align="center"
 		breathe
-		step={9}
+		peek={0.68}
+		step={11}
 		radius={30}
 		label="Sample cards from each of my passports"
 	/>
@@ -57,30 +42,17 @@
 		justify-content: center;
 	}
 
+	/* The package's own options set the arch, the overlap and the hover (peek, hitSlop, --ps-hover-*). */
+	/* A fan wider than the card, so its end cards swing down past the card's sides. */
 	.passports {
-		margin-bottom: calc(-1 * min(11rem, 18vw));
-	}
-
-	.passports :global(*) {
+		--bleed: min(9rem, 14vw);
+		width: calc(100% + 2 * var(--bleed));
 		max-width: none;
-	}
-
-	.passports :global(.fan.curved.breathe > li) {
-		transition:
-			scale 0.18s ease,
-			translate 0.18s ease;
-	}
-
-	.passports :global(.fan.curved.breathe > li:hover),
-	.passports :global(.fan.curved.breathe > li:focus-within) {
-		scale: 1.07;
-		translate: 0 -2.5rem;
-	}
-
-	.passports :global(.fan.curved > li::before) {
-		content: '';
-		position: absolute;
-		inset: calc(-1 * var(--slop, 1rem)) -0.5rem 0;
+		margin-inline: calc(-1 * var(--bleed));
+		--ps-hover-scale: 1.1;
+		--ps-hover-rise: 3.5rem;
+		/* room beside the fan for a lifted end card, never more than there is between the fan and the window's edge */
+		--ps-clip-margin: min(8rem, max(0px, calc((100vw - 100%) / 2 - 1rem)));
 	}
 
 	.passports :global(.curved-host) {
