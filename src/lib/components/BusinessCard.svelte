@@ -31,6 +31,10 @@
                 {occupation.title}, {#if occupation.website}<a href="{occupation.website}">{occupation.organization}</a>{:else}{occupation.organization}{/if}<br>
             {/each}
         </p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow-sm">
+      <div class="card-body bio">
         <!-- Content is from trusted static TOML files — no XSS risk.
              For untrusted input, use marked + DOMPurify instead:
              {@html DOMPurify.sanitize(marked.parse(content))} -->
@@ -42,9 +46,13 @@
 
 <style>
     article {
-        display: block;
+        display: grid;
+        gap: 1.5rem;
         text-align: center;
         max-width: 100dvh;
+    }
+    .bio {
+        text-align: left;
     }
     img {
         width: 300px;

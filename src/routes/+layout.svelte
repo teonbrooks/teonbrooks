@@ -96,7 +96,7 @@
 		<main
 			id="main"
 			tabindex="-1"
-			class="mx-auto my-24 max-w-[80dvw] min-w-[50dvw] px-4 focus:outline-none has-[article.post]:max-w-[90dvw] has-[#card]:mt-6" in:fade|global={transitionIn} out:fade|global={transitionOut}>
+			class="mx-auto my-24 max-w-[80dvw] min-w-[50dvw] px-4 focus:outline-none has-[article.post]:max-w-[90dvw] has-[#card]:mt-6 has-[#card]:max-w-full sm:has-[#card]:max-w-[80dvw] max-sm:has-[#card]:overflow-x-clip" in:fade|global={transitionIn} out:fade|global={transitionOut}>
 			{@render children?.()}
 		</main>
 	{/key}
