@@ -7,6 +7,18 @@ export const passportCards = sampleCards({
 	passports: ['travel', 'amtrak', 'camino', 'tickets', 'united_states'],
 	primary: true
 }).map((card) =>
-	// The sample's date and accommodation are the package's placeholders, so this card carries the real trip.
-	card.type === 'ride-card' ? { ...card, when: 'Oct 11, 2022', detail: 'Train 5 · Coach' } : card
+	// The samples for these two are the package's placeholders, so each carries a real trip instead.
+	card.type === 'ride-card'
+		? { ...card, when: 'Oct 11, 2022', detail: 'Train 5 · Coach' }
+		: card.type === 'travel-tag'
+			? {
+					...card,
+					label: 'Travel passport sample: flying from Miami to São Paulo',
+					mode: 'Flight',
+					origin: 'MIA',
+					city: 'São Paulo',
+					code: 'GRU',
+					date: '13 Jul 2010'
+				}
+			: card
 );
