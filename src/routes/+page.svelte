@@ -23,8 +23,8 @@
 		mode="curved"
 		align="center"
 		breathe
-		peek={0.68}
-		step={11}
+		peek={0.6}
+		step={13}
 		radius={30}
 		label="Sample cards from each of my passports"
 	/>
@@ -45,10 +45,13 @@
 	/* The package's own options set the arch, the overlap and the hover (peek, hitSlop, --ps-hover-*). */
 	/* A fan wider than the card, so its end cards swing down past the card's sides. */
 	.passports {
-		--bleed: min(9rem, 14vw);
+		--bleed: min(5rem, 8vw);
 		width: calc(100% + 2 * var(--bleed));
 		max-width: none;
 		margin-inline: calc(-1 * var(--bleed));
+		/* The fan ends level with the Scientist | Technologist | R+D line: nothing hangs below it beside the card. */
+		--fan-stop: 9rem;
+		clip-path: inset(-10rem -20rem calc(100% * 0.6 - var(--fan-stop)) -20rem);
 		--ps-hover-scale: 1.1;
 		--ps-hover-rise: 3.5rem;
 		/* room beside the fan for a lifted end card, never more than there is between the fan and the window's edge */

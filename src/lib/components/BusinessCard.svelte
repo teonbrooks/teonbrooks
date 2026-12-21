@@ -49,7 +49,8 @@
         display: grid;
         gap: 1.5rem;
         text-align: center;
-        max-width: 100dvh;
+        width: min(100%, 40rem);
+        justify-self: center;
     }
     .bio {
         text-align: left;
